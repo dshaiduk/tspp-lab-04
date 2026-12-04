@@ -1,0 +1,6 @@
+const screen=document.getElementById('screen'),status=document.getElementById('status');
+let reserved=false;
+const views={login:()=>'<h2>Вхід</h2><label>Логін <input></label><label>Пароль <input type="password"></label><button onclick="show(\'catalog\')">Увійти</button>',catalog:()=>'<h2>Каталог книг</h2><label>Пошук <input value="Лісова пісня"></label><p>Лісова пісня — Леся Українка</p><button onclick="show(\'book\')">Відкрити книгу</button><button onclick="show(\'account\')">Мої бронювання</button>',book:()=>'<h2>Лісова пісня</h2><p>Автор: Леся Українка</p><p>Статус: '+(reserved?'заброньовано':'доступна')+'</p><button onclick="reserve()">Забронювати</button><button onclick="show(\'catalog\')">До каталогу</button>',account:()=>'<h2>Мої бронювання</h2><p>'+(reserved?'Лісова пісня — активне бронювання':'Активних бронювань немає')+'</p><button onclick="cancel()">Скасувати бронь</button><button onclick="show(\'catalog\')">До каталогу</button>'};
+function show(name){screen.innerHTML='<section>'+views[name]()+'</section>';status.textContent=''}
+function reserve(){if(reserved){status.textContent='Книгу вже заброньовано.';return}reserved=true;show('account');status.textContent='Бронювання створено (демонстрація).'}
+function cancel(){reserved=false;show('account');status.textContent='Бронювання скасовано.'}show('login');
